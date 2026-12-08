@@ -26,8 +26,8 @@
     <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)" />
 
-    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
@@ -48,7 +48,7 @@
         --rule: rgba(17, 17, 17, 0.12);
         --rule-strong: rgba(17, 17, 17, 0.28);
         --label: rgba(17, 17, 17, 0.36);
-        --accent: #f0143c;
+        --accent: #2e5bff;
         --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
         --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
       }
@@ -100,16 +100,16 @@
         grid-template-rows: 1fr auto 1fr;
         place-items: center;
         padding: clamp(24px, 5vw, 48px);
-        position: relative;
       }
 
       .theme-btn {
         position: fixed;
+        z-index: 10;
         top: clamp(18px, 3.2vw, 32px);
         right: clamp(18px, 3.2vw, 32px);
         appearance: none;
         border: 1px solid var(--rule);
-        background: transparent;
+        background: var(--bg);
         color: var(--muted);
         font-family: var(--mono);
         font-size: 11px;
@@ -121,7 +121,7 @@
         display: inline-flex;
         align-items: center;
         gap: 7px;
-        transition: border-color 0.18s ease, color 0.18s ease;
+        transition: border-color 0.18s ease, color 0.18s ease, background-color 0.2s ease;
       }
 
       .theme-btn:hover,
@@ -131,11 +131,10 @@
         outline: none;
       }
 
-      .theme-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--accent);
+      .theme-ic {
+        width: 11px;
+        height: 11px;
+        display: block;
       }
 
       .stage {
@@ -256,8 +255,11 @@
   </head>
 
   <body>
-    <button class="theme-btn" type="button" id="theme-toggle" aria-label="Toggle color theme">
-      <span class="theme-dot" aria-hidden="true"></span>
+    <button class="theme-btn" type="button" id="theme-toggle" title="Toggle light / dark theme" aria-label="Toggle light / dark theme">
+      <svg class="theme-ic" viewBox="0 0 12 12" aria-hidden="true">
+        <circle cx="6" cy="6" r="5" fill="none" stroke="currentColor" stroke-width="1.2" />
+        <path d="M 6 1 A 5 5 0 0 0 6 11 Z" fill="currentColor" />
+      </svg>
       <span id="theme-label">Theme</span>
     </button>
 
