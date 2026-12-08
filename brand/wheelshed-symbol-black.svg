@@ -1,6 +1,6 @@
 <svg fill="#000000" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title"><title>WheelShed</title>
   <title id="title">WheelShed</title>
-  <path fill="#000000" d="M 212 140 A 96 96 0 1 1 116 44 V 92 A 48 48 0 1 0 164 140 Z"/>
-  <path fill="#000000" d="M 140 20 A 96 96 0 0 1 236 116 H 188 A 48 48 0 0 0 140 68 Z"/>
-  <path fill="#000000" d="M 116 116 A 24 24 0 1 1 116 164 A 24 24 0 1 1 116 116 Z"/>
+  <path fill="#000000" d="M 116 224 A 96 96 0 0 1 116 32 V 80 A 48 48 0 0 0 116 176 Z"/>
+  <path fill="#000000" d="M 140 32 H 236 V 224 H 140 V 176 H 188 V 80 H 140 Z"/>
+  <path fill="#000000" d="M 128 104 A 24 24 0 1 1 128 152 A 24 24 0 1 1 128 104 Z"/>
 </svg>
