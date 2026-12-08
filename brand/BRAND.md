@@ -1,25 +1,28 @@
 # WheelShed Brand Kit
 
-**Mark:** Squared Wheel (方圆轮)  
+**Mark:** Reuleaux Square-Bore Wheel (`1A` · 实心勒洛方孔轮)  
 **Tagline:** Reinventing wheels for fun.
 
-## 1. Geometry (Compass & Straightedge — `1 : 2 : 4`)
+## 1. Geometry (Compass & Straightedge — `3 : 1`)
 
-Half compass wheel (`规`), half straightedge square frame (`矩`), rotating on a single precision pivot. Built on a `256 × 256` integer canvas with modular unit **`u = 24`**:
+A **Reuleaux triangle** — the classic three-compass-arc curve of constant width that rolls smoothly like a wheel without being circular — with a straightedge square mechanical shaft bore centered at its centroid. Built as **one single `<path>`** (`237` bytes) on a clean `64 × 64` integer/half-integer grid:
 
-| Element | Formula | Value (`256` canvas) |
-| --- | --- | --- |
-| Pivot hub radius | `1u` | `24` (centered at `(128, 128)`) |
-| Center seam gap | `1u` | `24` (`x = 116..140`) |
-| Inner rim radius | `2u` | `48` |
-| Rim / frame thickness | `2u` | `48` |
-| Outer rim radius | `4u` | `96` |
-| Compass center (`C_L`) | — | `(116, 128)` |
-| Straightedge frame | — | `x = 140..236`, `y = 32..224` |
+| Element | Coordinates / Formula (`64 × 64` grid) |
+| --- | --- |
+| Equilateral triangle vertices (`A, B, C`) | `(32, 8)`, `(56, 49.5)`, `(8, 49.5)` |
+| Compass arc radius (constant width) | `R = 48` (margins `8` on all four sides) |
+| Centroid (`G`) | `(32, 36)` |
+| Square mechanical bore | `16 × 16` (`x = 24..40`, `y = 28..44`) — exact `1/3` of width |
+
+```svg
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="WheelShed">
+  <path fill="currentColor" fill-rule="evenodd" d="M32 8A48 48 0 0 1 56 49.5A48 48 0 0 1 8 49.5A48 48 0 0 1 32 8ZM24 28H40V44H24Z"/>
+</svg>
+```
 
 ## 2. Theme Color System
 
-One signature color paired with crisp monochrome neutrals, intended as the unifying accent across all WheelShed projects.
+Pure monochrome mark (`currentColor`) paired with one unifying signature accent across all WheelShed projects.
 
 | Role | Name | HEX | RGB | HSL | CMYK (approx.) |
 | --- | --- | --- | --- | --- | --- |
@@ -29,20 +32,14 @@ One signature color paired with crisp monochrome neutrals, intended as the unify
 | **Dark Ink** | Chalk White | `#F5F5F3` | `245, 245, 243` | `60°, 9%, 96%` | `0, 0, 1, 4` |
 | **Dark Ground** | Obsidian | `#0C0C0C` | `12, 12, 12` | `0°, 0%, 5%` | `0, 0, 0, 95` |
 
-- Contrast of `#D9381E`: `4.25:1` on `#F6F5F2`, `4.22:1` on `#0C0C0C` — balanced across both light and dark themes.
+- Contrast of `#D9381E`: `4.25:1` on `#F6F5F2`, `4.22:1` on `#0C0C0C`.
 
 ## 3. Files in `brand/`
 
-- `wheelshed-symbol-color.svg` — Primary two-color master for light backgrounds (`#111111` + `#D9381E`)
-- `wheelshed-symbol-dark.svg` — Primary two-color master for dark backgrounds (`#F5F5F3` + `#D9381E`)
-- `wheelshed-symbol-black.svg` / `-512.png` — One-color black master
-- `wheelshed-symbol-white.svg` / `-512.png` — One-color white (reversed) master
-- `wheelshed-symbol-mono-d9381e.svg` / `-512.png` — One-color theme accent master
-- `wheelshed-avatar-dark.svg` / `.png` (`512×512`) — GitHub organization avatar (dark tile)
-- `wheelshed-avatar-light.svg` / `.png` (`512×512`) — GitHub organization avatar (light tile)
-
-## 4. Usage Notes
-
-- **Clear space**: Keep at least `1u` (one pivot radius, ~9.4% of symbol width) clear around all four sides.
-- **Minimum size**: Tested down to `16 × 16 px` favicon (transparent adaptive light/dark SVG + PNG fallbacks).
-- **Misuse**: Do not add drop shadows, gradients, outlines, or flip the left-compass / right-straightedge orientation.
+- `wheelshed-mark.svg` — Universal `currentColor` single-path master (`64 × 64`, 237 B)
+- `wheelshed-mark-black.svg` / `.png` (`512×512`) — One-color black master
+- `wheelshed-mark-white.svg` / `.png` (`512×512`) — One-color white (reversed) master
+- `wheelshed-mark-vermilion.svg` / `.png` (`512×512`) — One-color Swiss Vermilion master
+- `wheelshed-avatar-dark.svg` / `.png` (`1024×1024`) — High-DPI GitHub org avatar (obsidian ground + chalk mark)
+- `wheelshed-avatar-light.svg` / `.png` (`1024×1024`) — High-DPI GitHub org avatar (warm vellum ground + ink mark)
+- `wheelshed-avatar-vermilion.svg` / `.png` (`1024×1024`) — High-DPI GitHub org avatar (Swiss Vermilion `#D9381E` ground + chalk mark)
