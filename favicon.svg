@@ -1,8 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="WheelShed">
-  <rect x="4" y="4" width="248" height="248" rx="52" fill="#141414" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="8"/>
-  <g transform="translate(33.28 33.28) scale(0.74)">
-    <path fill="#F5F5F3" d="M 116 224 A 96 96 0 0 1 116 32 V 80 A 48 48 0 0 0 116 176 Z"/>
-    <path fill="#F5F5F3" d="M 140 32 H 236 V 224 H 140 V 176 H 188 V 80 H 140 Z"/>
-    <path fill="#2E5BFF" d="M 128 104 A 24 24 0 1 1 128 152 A 24 24 0 1 1 128 104 Z"/>
-  </g>
+  <style>
+    .ink { fill: #111111; }
+    @media (prefers-color-scheme: dark) {
+      .ink { fill: #F5F5F3; }
+    }
+  </style>
+  <path class="ink" d="M 116 224 A 96 96 0 0 1 116 32 V 80 A 48 48 0 0 0 116 176 Z"/>
+  <path class="ink" d="M 140 32 H 236 V 224 H 140 V 176 H 188 V 80 H 140 Z"/>
+  <path fill="#D9381E" d="M 128 104 A 24 24 0 1 1 128 152 A 24 24 0 1 1 128 104 Z"/>
 </svg>

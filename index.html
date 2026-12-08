@@ -26,8 +26,9 @@
     <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)" />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link id="favicon-svg" rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" type="image/png" href="/favicon-light.png" media="(prefers-color-scheme: light)" />
+    <link rel="alternate icon" type="image/png" href="/favicon-dark.png" media="(prefers-color-scheme: dark)" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
@@ -48,7 +49,7 @@
         --rule: rgba(17, 17, 17, 0.12);
         --rule-strong: rgba(17, 17, 17, 0.28);
         --label: rgba(17, 17, 17, 0.36);
-        --accent: #2e5bff;
+        --accent: #d9381e;
         --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
         --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
       }
@@ -147,6 +148,19 @@
         max-width: 440px;
       }
 
+      .brand-link {
+        color: inherit;
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        outline: none;
+      }
+
+      .brand-link:focus-visible h1 {
+        color: var(--accent);
+      }
+
       .plate {
         width: clamp(220px, 52vw, 300px);
         aspect-ratio: 1;
@@ -190,20 +204,24 @@
         fill: var(--accent);
       }
 
-      .plate:hover .half-left {
+      .brand-link:hover .half-left {
         transform: translateX(12px);
       }
 
-      .plate:hover .half-right {
+      .brand-link:hover .half-right {
         transform: translateX(-12px);
+      }
+
+      .brand-link:hover h1 {
+        color: var(--accent);
       }
 
       @media (prefers-reduced-motion: reduce) {
         .plate .ink {
           transition: fill 0.2s ease;
         }
-        .plate:hover .half-left,
-        .plate:hover .half-right {
+        .brand-link:hover .half-left,
+        .brand-link:hover .half-right {
           transform: none;
         }
       }
@@ -214,6 +232,7 @@
         font-weight: 600;
         letter-spacing: -0.03em;
         line-height: 1.1;
+        transition: color 0.2s ease;
       }
 
       .tagline {
@@ -222,34 +241,6 @@
         line-height: 1.6;
         color: var(--muted);
         letter-spacing: -0.005em;
-      }
-
-      .meta {
-        margin-top: clamp(26px, 4.5vw, 36px);
-        display: inline-flex;
-        align-items: center;
-        gap: 14px;
-        font-family: var(--mono);
-        font-size: 12px;
-        letter-spacing: 0.03em;
-      }
-
-      .meta a {
-        color: var(--ink);
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding-bottom: 2px;
-        border-bottom: 1px solid var(--rule-strong);
-        transition: color 0.18s ease, border-color 0.18s ease;
-      }
-
-      .meta a:hover,
-      .meta a:focus-visible {
-        color: var(--accent);
-        border-color: var(--accent);
-        outline: none;
       }
     </style>
   </head>
@@ -265,64 +256,65 @@
 
     <main class="page">
       <section class="stage" aria-labelledby="org-name">
-        <!--
-          WheelShed · Squared Wheel (1 : 2 : 4 compass-and-straightedge construction)
-          u = 24 | r_hub = 1u (24) | r_in = 2u (48) | r_out = 4u (96)
-          Compass center C_L = (116, 128) | Seam gap = 1u (x = 116..140) | Pivot C = (128, 128)
-        -->
-        <svg
-          class="plate"
-          viewBox="-44 -44 344 344"
-          role="img"
-          aria-label="WheelShed Squared Wheel logo on compass-and-straightedge construction grid"
+        <a
+          class="brand-link"
+          href="https://github.com/wheelshed"
+          rel="noopener noreferrer"
+          aria-label="WheelShed on GitHub"
         >
-          <g aria-hidden="true">
-            <!-- Horizontal center axis & tangent straightedges (y = 32, 80, 128, 176, 224) -->
-            <line class="guide" x1="-24" y1="128" x2="280" y2="128" />
-            <line class="guide" x1="-12" y1="32" x2="268" y2="32" />
-            <line class="guide" x1="-12" y1="224" x2="268" y2="224" />
-            <line class="guide guide-dash" x1="16" y1="80" x2="256" y2="80" />
-            <line class="guide guide-dash" x1="16" y1="176" x2="256" y2="176" />
+          <!--
+            WheelShed · Squared Wheel (1 : 2 : 4 compass-and-straightedge construction)
+            u = 24 | r_hub = 1u (24) | r_in = 2u (48) | r_out = 4u (96)
+            Compass center C_L = (116, 128) | Seam gap = 1u (x = 116..140) | Pivot C = (128, 128)
+          -->
+          <svg
+            class="plate"
+            viewBox="-44 -44 344 344"
+            role="img"
+            aria-label="WheelShed Squared Wheel logo on compass-and-straightedge construction grid"
+          >
+            <g aria-hidden="true">
+              <!-- Horizontal center axis & tangent straightedges (y = 32, 80, 128, 176, 224) -->
+              <line class="guide" x1="-24" y1="128" x2="280" y2="128" />
+              <line class="guide" x1="-12" y1="32" x2="268" y2="32" />
+              <line class="guide" x1="-12" y1="224" x2="268" y2="224" />
+              <line class="guide guide-dash" x1="16" y1="80" x2="256" y2="80" />
+              <line class="guide guide-dash" x1="16" y1="176" x2="256" y2="176" />
 
-            <!-- Vertical seam straightedges & outer bounds (x = 116, 128, 140, 188, 236) -->
-            <line class="guide" x1="116" y1="-20" x2="116" y2="276" />
-            <line class="guide" x1="140" y1="-20" x2="140" y2="276" />
-            <line class="guide guide-dash" x1="128" y1="-24" x2="128" y2="280" />
-            <line class="guide guide-dash" x1="188" y1="10" x2="188" y2="246" />
-            <line class="guide guide-dash" x1="236" y1="-8" x2="236" y2="264" />
+              <!-- Vertical seam straightedges & outer bounds (x = 116, 128, 140, 188, 236) -->
+              <line class="guide" x1="116" y1="-20" x2="116" y2="276" />
+              <line class="guide" x1="140" y1="-20" x2="140" y2="276" />
+              <line class="guide guide-dash" x1="128" y1="-24" x2="128" y2="280" />
+              <line class="guide guide-dash" x1="188" y1="10" x2="188" y2="246" />
+              <line class="guide guide-dash" x1="236" y1="-8" x2="236" y2="264" />
 
-            <!-- Compass construction circles around C_L(116, 128) -->
-            <circle class="guide" cx="116" cy="128" r="96" />
-            <circle class="guide" cx="116" cy="128" r="48" />
+              <!-- Compass construction circles around C_L(116, 128) -->
+              <circle class="guide" cx="116" cy="128" r="96" />
+              <circle class="guide" cx="116" cy="128" r="48" />
 
-            <!-- Outer bounding frame registration corners (x=20..236, y=32..224) -->
-            <path class="tick" d="M 20 42 V 32 H 30" />
-            <path class="tick" d="M 226 32 H 236 V 42" />
-            <path class="tick" d="M 20 214 V 224 H 30" />
-            <path class="tick" d="M 226 224 H 236 V 214" />
+              <!-- Outer bounding frame registration corners (x=20..236, y=32..224) -->
+              <path class="tick" d="M 20 42 V 32 H 30" />
+              <path class="tick" d="M 226 32 H 236 V 42" />
+              <path class="tick" d="M 20 214 V 224 H 30" />
+              <path class="tick" d="M 226 224 H 236 V 214" />
 
-            <!-- Minimal drafting annotations -->
-            <text class="mark-label" x="-22" y="122">R=4u</text>
-            <text class="mark-label" x="145" y="-10">1u</text>
-            <text class="mark-label" x="20" y="246">1:2:4</text>
-            <text class="mark-label" x="204" y="246">90°</text>
-          </g>
+              <!-- Minimal drafting annotations -->
+              <text class="mark-label" x="-22" y="122">R=4u</text>
+              <text class="mark-label" x="145" y="-10">1u</text>
+              <text class="mark-label" x="20" y="246">1:2:4</text>
+              <text class="mark-label" x="204" y="246">90°</text>
+            </g>
 
-          <!-- Squared Wheel solid mark -->
-          <path class="ink half-left" d="M 116 224 A 96 96 0 0 1 116 32 V 80 A 48 48 0 0 0 116 176 Z" />
-          <path class="ink half-right" d="M 140 32 H 236 V 224 H 140 V 176 H 188 V 80 H 140 Z" />
-          <path class="hub" d="M 128 104 A 24 24 0 1 1 128 152 A 24 24 0 1 1 128 104 Z" />
-        </svg>
+            <!-- Squared Wheel solid mark -->
+            <path class="ink half-left" d="M 116 224 A 96 96 0 0 1 116 32 V 80 A 48 48 0 0 0 116 176 Z" />
+            <path class="ink half-right" d="M 140 32 H 236 V 224 H 140 V 176 H 188 V 80 H 140 Z" />
+            <path class="hub" d="M 128 104 A 24 24 0 1 1 128 152 A 24 24 0 1 1 128 104 Z" />
+          </svg>
 
-        <h1 id="org-name">WheelShed</h1>
+          <h1 id="org-name">WheelShed</h1>
+        </a>
+
         <p class="tagline">Reinventing wheels for fun.</p>
-
-        <div class="meta">
-          <a href="https://github.com/wheelshed" rel="noopener noreferrer">
-            github.com/wheelshed
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
       </section>
     </main>
 
@@ -331,10 +323,16 @@
         var root = document.documentElement;
         var btn = document.getElementById("theme-toggle");
         var label = document.getElementById("theme-label");
+        var faviconSvg = document.getElementById("favicon-svg");
         var mq = window.matchMedia("(prefers-color-scheme: dark)");
 
         function active() {
           return root.dataset.theme || (mq.matches ? "dark" : "light");
+        }
+
+        function syncFavicon() {
+          if (!faviconSvg) return;
+          faviconSvg.href = mq.matches ? "/favicon-dark.svg" : "/favicon-light.svg";
         }
 
         function sync() {
@@ -343,8 +341,11 @@
           btn.setAttribute("aria-pressed", mode === "dark" ? "true" : "false");
         }
 
+        syncFavicon();
         sync();
+
         mq.addEventListener("change", function () {
+          syncFavicon();
           if (!root.dataset.theme) sync();
         });
 
