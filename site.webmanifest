@@ -1,6 +1,6 @@
 {
-  "name": "WheelShed",
-  "short_name": "WheelShed",
+  "name": "Wheel Shed",
+  "short_name": "Wheel Shed",
   "description": "Reinventing wheels for fun.",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },

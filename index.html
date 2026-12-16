@@ -3,28 +3,28 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>WheelShed</title>
+    <title>Wheel Shed</title>
     <meta name="description" content="Reinventing wheels for fun." />
     <link rel="canonical" href="https://wheelshed.github.io/" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="WheelShed" />
-    <meta property="og:title" content="WheelShed" />
+    <meta property="og:site_name" content="Wheel Shed" />
+    <meta property="og:title" content="Wheel Shed" />
     <meta property="og:description" content="Reinventing wheels for fun." />
     <meta property="og:url" content="https://wheelshed.github.io/" />
     <meta property="og:image" content="https://wheelshed.github.io/og.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="WheelShed — Reinventing wheels for fun." />
+    <meta property="og:image:alt" content="Wheel Shed — Reinventing wheels for fun." />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="WheelShed" />
+    <meta name="twitter:title" content="Wheel Shed" />
     <meta name="twitter:description" content="Reinventing wheels for fun." />
     <meta name="twitter:image" content="https://wheelshed.github.io/og.png" />
 
-    <meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c0c0c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f2f0e9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
 
     <link id="favicon-svg" rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" type="image/png" href="/favicon-light.png" media="(prefers-color-scheme: light)" />
@@ -43,35 +43,44 @@
 
     <style>
       :root {
-        --bg: #f6f5f2;
-        --ink: #111111;
-        --muted: #686763;
-        --rule: rgba(17, 17, 17, 0.12);
-        --rule-strong: rgba(17, 17, 17, 0.28);
-        --label: rgba(17, 17, 17, 0.36);
-        --accent: #d9381e;
+        --bg: #f2f0e9;
+        --ink: #22211f;
+        --muted: #6c6a64;
+        --rule: rgba(34, 33, 31, 0.1);
+        --rule-strong: rgba(34, 33, 31, 0.28);
+        --dot-grid: rgba(34, 33, 31, 0.065);
+        --label: rgba(34, 33, 31, 0.44);
+        --accent: #ff4d00;
+        --accent-soft: rgba(255, 77, 0, 0.28);
+        --ruler-size: 24px;
         --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
         --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
       }
 
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) {
-          --bg: #0c0c0c;
-          --ink: #f5f5f3;
-          --muted: #8a8a85;
-          --rule: rgba(245, 245, 243, 0.12);
-          --rule-strong: rgba(245, 245, 243, 0.28);
-          --label: rgba(245, 245, 243, 0.34);
+          --bg: #141413;
+          --ink: #e2e0d8;
+          --muted: #8a8880;
+          --rule: rgba(226, 224, 216, 0.1);
+          --rule-strong: rgba(226, 224, 216, 0.28);
+          --dot-grid: rgba(226, 224, 216, 0.055);
+          --label: rgba(226, 224, 216, 0.4);
+          --accent: #ff5a14;
+          --accent-soft: rgba(255, 90, 20, 0.34);
         }
       }
 
       :root[data-theme="dark"] {
-        --bg: #0c0c0c;
-        --ink: #f5f5f3;
-        --muted: #8a8a85;
-        --rule: rgba(245, 245, 243, 0.12);
-        --rule-strong: rgba(245, 245, 243, 0.28);
-        --label: rgba(245, 245, 243, 0.34);
+        --bg: #141413;
+        --ink: #e2e0d8;
+        --muted: #8a8880;
+        --rule: rgba(226, 224, 216, 0.1);
+        --rule-strong: rgba(226, 224, 216, 0.28);
+        --dot-grid: rgba(226, 224, 216, 0.055);
+        --label: rgba(226, 224, 216, 0.4);
+        --accent: #ff5a14;
+        --accent-soft: rgba(255, 90, 20, 0.34);
       }
 
       *,
@@ -84,30 +93,137 @@
       body {
         height: 100%;
         margin: 0;
+        overflow: hidden;
       }
 
       body {
-        background: var(--bg);
+        background-color: var(--bg);
+        background-image: radial-gradient(var(--dot-grid) 1px, transparent 1px);
+        background-size: 24px 24px;
+        background-position: var(--ruler-size) var(--ruler-size);
         color: var(--ink);
         font-family: var(--sans);
         -webkit-font-smoothing: antialiased;
         text-rendering: optimizeLegibility;
-        transition: background-color 0.2s ease, color 0.2s ease;
+        transition: background-color 0.22s ease, color 0.22s ease;
       }
 
-      .page {
-        min-height: 100svh;
-        display: grid;
-        grid-template-rows: 1fr auto 1fr;
-        place-items: center;
-        padding: clamp(24px, 5vw, 48px);
-      }
-
-      .theme-btn {
+      /* CAD Viewport Rulers */
+      .ruler-corner {
         position: fixed;
+        top: 0;
+        left: 0;
+        width: var(--ruler-size);
+        height: var(--ruler-size);
+        background: var(--bg);
+        border-right: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+        z-index: 15;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+        transition: background-color 0.22s ease;
+      }
+
+      .ruler-corner::after {
+        content: "";
+        width: 4px;
+        height: 4px;
+        background: var(--accent);
+        border-radius: 50%;
+      }
+
+      .ruler-x,
+      .ruler-y {
+        position: fixed;
+        z-index: 14;
+        background-color: var(--bg);
+        pointer-events: none;
+        overflow: hidden;
+        transition: background-color 0.22s ease;
+      }
+
+      .ruler-x {
+        top: 0;
+        left: var(--ruler-size);
+        right: 0;
+        height: var(--ruler-size);
+        border-bottom: 1px solid var(--rule);
+        background-image:
+          repeating-linear-gradient(to right, var(--rule-strong) 0 1px, transparent 1px 96px),
+          repeating-linear-gradient(to right, var(--rule) 0 1px, transparent 1px 24px);
+        background-size: 100% 9px, 100% 5px;
+        background-position: left bottom, left bottom;
+        background-repeat: no-repeat;
+      }
+
+      .ruler-y {
+        top: var(--ruler-size);
+        left: 0;
+        bottom: 0;
+        width: var(--ruler-size);
+        border-right: 1px solid var(--rule);
+        background-image:
+          repeating-linear-gradient(to bottom, var(--rule-strong) 0 1px, transparent 1px 96px),
+          repeating-linear-gradient(to bottom, var(--rule) 0 1px, transparent 1px 24px);
+        background-size: 9px 100%, 5px 100%;
+        background-position: right top, right top;
+        background-repeat: no-repeat;
+      }
+
+      .vernier-x,
+      .vernier-y {
+        position: absolute;
+        background: var(--accent);
+        opacity: 0;
+        transition: opacity 0.2s ease;
+        will-change: transform;
+      }
+
+      .vernier-x {
+        top: 0;
+        left: 0;
+        width: 1.5px;
+        height: 100%;
+      }
+
+      .vernier-y {
+        top: 0;
+        left: 0;
+        height: 1.5px;
+        width: 100%;
+      }
+
+      body.pointer-active .vernier-x,
+      body.pointer-active .vernier-y {
+        opacity: 1;
+      }
+
+      .coord-readout {
+        position: fixed;
+        top: calc(var(--ruler-size) + 14px);
+        left: calc(var(--ruler-size) + 18px);
         z-index: 10;
-        top: clamp(18px, 3.2vw, 32px);
-        right: clamp(18px, 3.2vw, 32px);
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        color: var(--label);
+        font-variant-numeric: tabular-nums;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .controls {
+        position: fixed;
+        z-index: 20;
+        top: calc(var(--ruler-size) + 10px);
+        right: clamp(16px, 3vw, 28px);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .ctrl-btn {
         appearance: none;
         border: 1px solid var(--rule);
         background: var(--bg);
@@ -122,20 +238,42 @@
         display: inline-flex;
         align-items: center;
         gap: 7px;
+        outline: none;
+        -webkit-tap-highlight-color: transparent;
         transition: border-color 0.18s ease, color 0.18s ease, background-color 0.2s ease;
       }
 
-      .theme-btn:hover,
-      .theme-btn:focus-visible {
-        border-color: var(--rule-strong);
+      .ctrl-btn:hover,
+      .ctrl-btn:focus-visible {
+        border-color: var(--accent);
         color: var(--ink);
-        outline: none;
+      }
+
+      .sfx-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--accent);
+        transition: background-color 0.18s ease, opacity 0.18s ease;
+      }
+
+      .ctrl-btn[aria-pressed="false"] .sfx-dot {
+        background: var(--muted);
+        opacity: 0.45;
       }
 
       .theme-ic {
         width: 11px;
         height: 11px;
         display: block;
+      }
+
+      .page {
+        min-height: 100svh;
+        display: grid;
+        grid-template-rows: 1fr auto 1fr;
+        place-items: center;
+        padding: calc(var(--ruler-size) + 28px) clamp(24px, 5vw, 48px) 56px;
       }
 
       .stage {
@@ -145,29 +283,28 @@
         align-items: center;
         text-align: center;
         width: 100%;
-        max-width: 440px;
-      }
-
-      .brand-link {
-        color: inherit;
-        text-decoration: none;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        outline: none;
-      }
-
-      .brand-link:focus-visible h1 {
-        color: var(--accent);
+        max-width: 460px;
       }
 
       .plate {
-        width: clamp(230px, 54vw, 310px);
+        width: clamp(244px, 54vw, 332px);
         aspect-ratio: 1;
-        margin-bottom: clamp(18px, 3.6vw, 26px);
+        margin-bottom: clamp(14px, 3vw, 22px);
         display: block;
         overflow: visible;
         user-select: none;
+        touch-action: none;
+        cursor: grab;
+        outline: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .plate.dragging {
+        cursor: grabbing;
+      }
+
+      .plate:focus-visible .caliper-corner {
+        stroke: var(--accent);
       }
 
       .plate .guide {
@@ -181,161 +318,312 @@
         stroke-dasharray: 3 4;
       }
 
-      .plate .tick {
+      .plate .caliper-line {
         fill: none;
         stroke: var(--rule-strong);
         stroke-width: 1;
         vector-effect: non-scaling-stroke;
+        transition: stroke 0.2s ease;
+      }
+
+      .plate.spinning .caliper-line {
+        stroke: var(--accent-soft);
+      }
+
+      .plate .caliper-corner {
+        fill: none;
+        stroke: var(--rule-strong);
+        stroke-width: 1.2;
+        vector-effect: non-scaling-stroke;
+        transition: stroke 0.2s ease;
+      }
+
+      .plate.spinning .caliper-corner {
+        stroke: var(--accent);
       }
 
       .plate .mark-label {
         fill: var(--label);
         font-family: var(--mono);
-        font-size: 2.7px;
+        font-size: 2.5px;
         letter-spacing: 0.08em;
+        paint-order: stroke;
+        stroke: var(--bg);
+        stroke-width: 2.4px;
+        stroke-linejoin: round;
+      }
+
+      .plate .wheel-group {
+        transform-origin: 32px 35.67px;
+        will-change: transform;
       }
 
       .plate .wheel-body {
         fill: var(--ink);
-        transform-origin: 32px 36px;
-        transition: fill 0.2s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        transition: fill 0.22s ease;
       }
 
       .plate .vertex-dot {
         fill: var(--accent);
-        transition: r 0.25s ease, opacity 0.25s ease;
+        transition: r 0.2s ease;
       }
 
-      .brand-link:hover .wheel-body {
-        transform: rotate(120deg);
+      .plate:hover .vertex-dot,
+      .plate.dragging .vertex-dot {
+        r: 1.5;
       }
 
-      .brand-link:hover h1 {
+      .title-link {
+        color: inherit;
+        text-decoration: none;
+        outline: none;
+        display: inline-flex;
+        align-items: baseline;
+        gap: 9px;
+      }
+
+      .title-link:focus-visible h1 {
         color: var(--accent);
       }
 
-      @media (prefers-reduced-motion: reduce) {
-        .plate .wheel-body {
-          transition: fill 0.2s ease;
-        }
-        .brand-link:hover .wheel-body {
-          transform: none;
-        }
+      .title-link:hover .title-dot,
+      .title-link:focus-visible .title-dot {
+        transform: translateY(-2px) scale(1.3);
+      }
+
+      .title-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+        display: inline-block;
+        transform: translateY(-2px);
+        transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
       }
 
       h1 {
         margin: 0;
-        font-size: clamp(28px, 5.5vw, 36px);
-        font-weight: 600;
-        letter-spacing: -0.03em;
-        line-height: 1.1;
-        transition: color 0.2s ease;
+        font-size: clamp(30px, 5.5vw, 38px);
+        font-weight: 700;
+        letter-spacing: -0.035em;
+        line-height: 1.08;
       }
 
       .tagline {
-        margin: 12px 0 0;
+        margin: 11px 0 0;
         font-size: clamp(14px, 2.4vw, 16px);
         line-height: 1.6;
         color: var(--muted);
         letter-spacing: -0.005em;
       }
+
+      .spin-hint {
+        margin: 14px 0 0;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--label);
+        transition: opacity 0.45s ease;
+      }
+
+      .spin-hint.faded {
+        opacity: 0;
+      }
+
+      .title-block {
+        position: fixed;
+        left: calc(var(--ruler-size) + 18px);
+        right: clamp(16px, 3vw, 28px);
+        bottom: clamp(14px, 2.6vw, 24px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--label);
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .telemetry {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .rpm-live {
+        color: var(--muted);
+        transition: color 0.2s ease;
+      }
+
+      .rpm-live.hot {
+        color: var(--accent);
+      }
+
+      .title-block a {
+        pointer-events: auto;
+        color: var(--muted);
+        text-decoration: none;
+        outline: none;
+        transition: color 0.18s ease;
+      }
+
+      .title-block a:hover,
+      .title-block a:focus-visible {
+        color: var(--accent);
+      }
+
+      @media (max-width: 560px) {
+        :root {
+          --ruler-size: 0px;
+        }
+        .ruler-corner,
+        .ruler-x,
+        .ruler-y,
+        .coord-readout {
+          display: none;
+        }
+        .controls {
+          top: 16px;
+          right: 16px;
+        }
+        .title-block {
+          left: 16px;
+          right: 16px;
+          font-size: 10px;
+        }
+        .hide-sm {
+          display: none;
+        }
+      }
     </style>
   </head>
 
   <body>
-    <button class="theme-btn" type="button" id="theme-toggle" title="Toggle light / dark theme" aria-label="Toggle light / dark theme">
-      <svg class="theme-ic" viewBox="0 0 12 12" aria-hidden="true">
-        <circle cx="6" cy="6" r="5" fill="none" stroke="currentColor" stroke-width="1.2" />
-        <path d="M 6 1 A 5 5 0 0 0 6 11 Z" fill="currentColor" />
-      </svg>
-      <span id="theme-label">Theme</span>
-    </button>
+    <div class="ruler-corner" aria-hidden="true"></div>
+    <div class="ruler-x" aria-hidden="true"><div class="vernier-x" id="vernier-x"></div></div>
+    <div class="ruler-y" aria-hidden="true"><div class="vernier-y" id="vernier-y"></div></div>
+    <div class="coord-readout" id="coord-readout" aria-hidden="true">X 0000 · Y 0000</div>
+
+    <div class="controls">
+      <button class="ctrl-btn" type="button" id="sfx-toggle" aria-pressed="true" title="Toggle mechanical tick sound (M)" aria-label="Toggle mechanical sound">
+        <span class="sfx-dot" aria-hidden="true"></span>
+        <span>SFX</span>
+      </button>
+      <button class="ctrl-btn" type="button" id="theme-toggle" title="Toggle light / dark theme (T)" aria-label="Toggle light / dark theme">
+        <svg class="theme-ic" viewBox="0 0 12 12" aria-hidden="true">
+          <circle cx="6" cy="6" r="5" fill="none" stroke="currentColor" stroke-width="1.2" />
+          <path d="M 6 1 A 5 5 0 0 0 6 11 Z" fill="currentColor" />
+        </svg>
+        <span id="theme-label">Theme</span>
+      </button>
+    </div>
 
     <main class="page">
       <section class="stage" aria-labelledby="org-name">
-        <a
-          class="brand-link"
-          href="https://github.com/wheelshed"
-          rel="noopener noreferrer"
-          aria-label="WheelShed on GitHub"
+        <!--
+          Wheel Shed · Reuleaux Square-Bore Wheel (1A)
+          Exact constant-width curve (W = 48) with live tangent caliper jaws
+        -->
+        <svg
+          id="wheel-plate"
+          class="plate"
+          viewBox="-14 -12 92 92"
+          role="button"
+          tabindex="0"
+          aria-label="Wheel Shed Reuleaux wheel — drag, click, or scroll to spin"
         >
-          <!--
-            WheelShed · Reuleaux Square-Bore Wheel (1A)
-            Compass & straightedge construction on 64x64 grid:
-            Equilateral vertices A(32, 8), B(56, 49.5), C(8, 49.5) | R = 48 (constant width)
-            Square mechanical shaft bore 16x16 centered at centroid G(32, 36)
-          -->
-          <svg
-            class="plate"
-            viewBox="-14 -12 92 92"
-            role="img"
-            aria-label="WheelShed Reuleaux wheel on compass-and-straightedge construction grid"
-          >
-            <defs>
-              <clipPath id="draft-clip">
-                <circle cx="32" cy="34" r="44" />
-              </clipPath>
-            </defs>
+          <defs>
+            <clipPath id="draft-clip">
+              <circle cx="32" cy="35.67" r="44" />
+            </clipPath>
+          </defs>
 
-            <g aria-hidden="true">
-              <!-- Three compass construction circles (R=48) struck from vertices A, B, C -->
-              <g clip-path="url(#draft-clip)">
-                <circle class="guide" cx="32" cy="8" r="48" />
-                <circle class="guide" cx="56" cy="49.5" r="48" />
-                <circle class="guide" cx="8" cy="49.5" r="48" />
-              </g>
-
-              <!-- Inscribed equilateral triangle & orthogonal axes through centroid G(32, 36) -->
-              <polygon class="guide guide-dash" points="32,8 56,49.5 8,49.5" />
-              <line class="guide" x1="-8" y1="36" x2="72" y2="36" />
-              <line class="guide" x1="32" y1="-6" x2="32" y2="72" />
-
-              <!-- Straightedge bore extensions (x=24,40 | y=28,44) -->
-              <line class="guide guide-dash" x1="24" y1="16" x2="24" y2="60" />
-              <line class="guide guide-dash" x1="40" y1="16" x2="40" y2="60" />
-              <line class="guide guide-dash" x1="8" y1="28" x2="56" y2="28" />
-              <line class="guide guide-dash" x1="8" y1="44" x2="56" y2="44" />
-
-              <!-- Outer constant-width bounding corners (8..56) -->
-              <path class="tick" d="M 8 11 V 8 H 11" />
-              <path class="tick" d="M 53 8 H 56 V 11" />
-              <path class="tick" d="M 8 53 V 56 H 11" />
-              <path class="tick" d="M 53 56 H 56 V 53" />
-
-              <!-- Minimal geometric annotations -->
-              <text class="mark-label" x="34" y="4.5">60°</text>
-              <text class="mark-label" x="-9" y="34">R=48</text>
-              <text class="mark-label" x="8" y="61.5">3:1</text>
+          <!-- Static drafting axes & reference circle -->
+          <g aria-hidden="true">
+            <g clip-path="url(#draft-clip)">
+              <circle class="guide" cx="32" cy="35.67" r="27.71" />
             </g>
+            <line class="guide" x1="-10" y1="35.67" x2="74" y2="35.67" />
+            <line class="guide" x1="32" y1="-8" x2="32" y2="76" />
+          </g>
 
-            <!-- Pure 1A single-path Reuleaux Square-Bore Wheel -->
+          <!-- Rotating Reuleaux wheel + its internal compass construction -->
+          <g class="wheel-group" id="wheel-group">
+            <g aria-hidden="true" clip-path="url(#draft-clip)">
+              <circle class="guide" cx="32" cy="8" r="48" />
+              <circle class="guide" cx="56" cy="49.57" r="48" />
+              <circle class="guide" cx="8" cy="49.57" r="48" />
+            </g>
+            <polygon class="guide guide-dash" points="32,8 56,49.57 8,49.57" aria-hidden="true" />
             <path
               class="wheel-body"
               fill-rule="evenodd"
-              d="M32 8A48 48 0 0 1 56 49.5A48 48 0 0 1 8 49.5A48 48 0 0 1 32 8ZM24 28H40V44H24Z"
+              d="M32 8A48 48 0 0 1 56 49.57A48 48 0 0 1 8 49.57A48 48 0 0 1 32 8ZM24 27.67H40V43.67H24Z"
             />
-            <!-- Precision Swiss Vermilion compass-pivot pinpoints at the 3 equilateral vertices -->
-            <circle class="vertex-dot" cx="32" cy="8" r="1.2" />
-            <circle class="vertex-dot" cx="56" cy="49.5" r="1.2" />
-            <circle class="vertex-dot" cx="8" cy="49.5" r="1.2" />
-          </svg>
+            <circle class="vertex-dot" cx="32" cy="8" r="1.25" />
+            <circle class="vertex-dot" cx="56" cy="49.57" r="1.25" />
+            <circle class="vertex-dot" cx="8" cy="49.57" r="1.25" />
+          </g>
 
-          <h1 id="org-name">WheelShed</h1>
+          <!-- Live constant-width caliper jaws (dynamically hug minX..maxX & minY..maxY, W = 48.00) -->
+          <g aria-hidden="true">
+            <line class="caliper-line" id="cal-top" x1="4" y1="8" x2="60" y2="8" />
+            <line class="caliper-line" id="cal-bot" x1="4" y1="56" x2="60" y2="56" />
+            <line class="caliper-line" id="cal-left" x1="8" y1="4" x2="8" y2="60" />
+            <line class="caliper-line" id="cal-right" x1="56" y1="4" x2="56" y2="60" />
+
+            <path class="caliper-corner" id="cor-tl" d="M 8 11.5 V 8 H 11.5" />
+            <path class="caliper-corner" id="cor-tr" d="M 52.5 8 H 56 V 11.5" />
+            <path class="caliper-corner" id="cor-bl" d="M 8 52.5 V 56 H 11.5" />
+            <path class="caliper-corner" id="cor-br" d="M 52.5 56 H 56 V 52.5" />
+
+            <text class="mark-label" id="cal-w-label" x="32" y="4.5" text-anchor="middle">W = 48.00</text>
+            <text class="mark-label" id="cal-h-label" x="4.5" y="32" text-anchor="middle">H = 48.00</text>
+          </g>
+        </svg>
+
+        <a
+          class="title-link"
+          href="https://github.com/wheelshed"
+          rel="noopener noreferrer"
+          aria-label="Wheel Shed on GitHub"
+        >
+          <h1 id="org-name">Wheel Shed</h1>
+          <span class="title-dot" aria-hidden="true"></span>
         </a>
 
         <p class="tagline">Reinventing wheels for fun.</p>
+        <p class="spin-hint" id="spin-hint">Drag, flick, or scroll wheel</p>
       </section>
+
+      <footer class="title-block" aria-label="Drawing title block">
+        <div class="telemetry">
+          <span class="hide-sm">FIG. 01 · W=48.00 ·</span>
+          <span id="angle-readout">θ 000.0°</span>
+          <span>·</span>
+          <span class="rpm-live" id="rpm-readout">000 RPM</span>
+        </div>
+        <a href="https://github.com/wheelshed" rel="noopener noreferrer">GitHub ↗</a>
+      </footer>
     </main>
 
     <script>
       (function () {
         var root = document.documentElement;
-        var btn = document.getElementById("theme-toggle");
-        var label = document.getElementById("theme-label");
+        var themeBtn = document.getElementById("theme-toggle");
+        var themeLabel = document.getElementById("theme-label");
+        var sfxBtn = document.getElementById("sfx-toggle");
         var faviconSvg = document.getElementById("favicon-svg");
         var mq = window.matchMedia("(prefers-color-scheme: dark)");
+        var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-        function active() {
+        function activeTheme() {
           return root.dataset.theme || (mq.matches ? "dark" : "light");
         }
 
@@ -344,28 +632,346 @@
           faviconSvg.href = mq.matches ? "/favicon-dark.svg" : "/favicon-light.svg";
         }
 
-        function sync() {
-          var mode = active();
-          label.textContent = mode === "dark" ? "Light" : "Dark";
-          btn.setAttribute("aria-pressed", mode === "dark" ? "true" : "false");
+        function syncTheme() {
+          var mode = activeTheme();
+          themeLabel.textContent = mode === "dark" ? "Light" : "Dark";
+          themeBtn.setAttribute("aria-pressed", mode === "dark" ? "true" : "false");
         }
 
-        syncFavicon();
-        sync();
-
-        mq.addEventListener("change", function () {
-          syncFavicon();
-          if (!root.dataset.theme) sync();
-        });
-
-        btn.addEventListener("click", function () {
-          var next = active() === "dark" ? "light" : "dark";
+        function toggleTheme() {
+          var next = activeTheme() === "dark" ? "light" : "dark";
           root.dataset.theme = next;
           try {
             localStorage.setItem("ws-theme", next);
           } catch (e) {}
-          sync();
+          syncTheme();
+        }
+
+        syncFavicon();
+        syncTheme();
+
+        mq.addEventListener("change", function () {
+          syncFavicon();
+          if (!root.dataset.theme) syncTheme();
         });
+        themeBtn.addEventListener("click", toggleTheme);
+
+        /* Synthesized Precision Watch-Escapement Tick (Web Audio API) */
+        var sfxEnabled = true;
+        var audioCtx = null;
+        var lastTickTime = 0;
+
+        function ensureAudio() {
+          if (!sfxEnabled) return null;
+          if (!audioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) audioCtx = new AC();
+          }
+          if (audioCtx && audioCtx.state === "suspended") {
+            audioCtx.resume().catch(function () {});
+          }
+          return audioCtx;
+        }
+
+        function playRatchetTick(speed) {
+          if (!sfxEnabled) return;
+          var nowMs = performance.now();
+          if (nowMs - lastTickTime < 22) return;
+          lastTickTime = nowMs;
+
+          var ctx = ensureAudio();
+          if (!ctx || ctx.state !== "running") return;
+
+          var t = ctx.currentTime;
+          var gainAmt = Math.min(0.11, 0.025 + Math.min(speed, 28) * 0.0028);
+
+          // Ultra-crisp metallic click oscillator
+          var osc = ctx.createOscillator();
+          var g = ctx.createGain();
+          osc.type = "triangle";
+          var baseFreq = 1950 + Math.min(speed, 30) * 35;
+          osc.frequency.setValueAtTime(baseFreq, t);
+          osc.frequency.exponentialRampToValueAtTime(520, t + 0.014);
+
+          g.gain.setValueAtTime(gainAmt, t);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.016);
+
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.018);
+        }
+
+        function toggleSfx() {
+          sfxEnabled = !sfxEnabled;
+          sfxBtn.setAttribute("aria-pressed", sfxEnabled ? "true" : "false");
+          if (sfxEnabled) {
+            ensureAudio();
+            playRatchetTick(10);
+          }
+        }
+        sfxBtn.addEventListener("click", toggleSfx);
+
+        /* CAD Viewport Ruler Verniers */
+        var vx = document.getElementById("vernier-x");
+        var vy = document.getElementById("vernier-y");
+        var coordEl = document.getElementById("coord-readout");
+        var rulerOffset = 24;
+
+        window.addEventListener(
+          "pointermove",
+          function (e) {
+            if (e.pointerType === "touch") return;
+            document.body.classList.add("pointer-active");
+            if (vx) vx.style.transform = "translate3d(" + Math.max(0, e.clientX - rulerOffset) + "px,0,0)";
+            if (vy) vy.style.transform = "translate3d(0," + Math.max(0, e.clientY - rulerOffset) + "px,0)";
+            if (coordEl) {
+              var x = String(Math.round(e.clientX)).padStart(4, "0");
+              var y = String(Math.round(e.clientY)).padStart(4, "0");
+              coordEl.textContent = "X " + x + " · Y " + y;
+            }
+          },
+          { passive: true }
+        );
+
+        document.addEventListener("pointerleave", function () {
+          document.body.classList.remove("pointer-active");
+        });
+
+        /* Exact Reuleaux Triangle Bounding Caliper Math (W = 48.00 constant!) */
+        var CX = 32;
+        var CY = 35.67;
+        var R = 48;
+        var RV = R / Math.sqrt(3); // 27.712813
+        var BASE_ANGLES = [-90, 30, 150]; // degrees from centroid to A, B, C
+
+        function angleDiffDeg(a, b) {
+          var d = ((a - b + 540) % 360) - 180;
+          return Math.abs(d);
+        }
+
+        function reuleauxBounds(rotDeg) {
+          var verts = [];
+          var oppDirs = [];
+          for (var i = 0; i < 3; i++) {
+            var aDeg = BASE_ANGLES[i] + rotDeg;
+            var aRad = (aDeg * Math.PI) / 180;
+            verts.push({
+              x: CX + RV * Math.cos(aRad),
+              y: CY + RV * Math.sin(aRad),
+            });
+            oppDirs.push(aDeg + 180); // center-to-opposite-arc bisector direction
+          }
+
+          var minX = Math.min(verts[0].x, verts[1].x, verts[2].x);
+          var maxX = Math.max(verts[0].x, verts[1].x, verts[2].x);
+          var minY = Math.min(verts[0].y, verts[1].y, verts[2].y);
+          var maxY = Math.max(verts[0].y, verts[1].y, verts[2].y);
+
+          for (var j = 0; j < 3; j++) {
+            if (angleDiffDeg(0, oppDirs[j]) <= 30) maxX = Math.max(maxX, verts[j].x + R);
+            if (angleDiffDeg(180, oppDirs[j]) <= 30) minX = Math.min(minX, verts[j].x - R);
+            if (angleDiffDeg(90, oppDirs[j]) <= 30) maxY = Math.max(maxY, verts[j].y + R);
+            if (angleDiffDeg(-90, oppDirs[j]) <= 30) minY = Math.min(minY, verts[j].y - R);
+          }
+
+          return { minX: minX, maxX: maxX, minY: minY, maxY: maxY };
+        }
+
+        var calTop = document.getElementById("cal-top");
+        var calBot = document.getElementById("cal-bot");
+        var calLeft = document.getElementById("cal-left");
+        var calRight = document.getElementById("cal-right");
+        var corTL = document.getElementById("cor-tl");
+        var corTR = document.getElementById("cor-tr");
+        var corBL = document.getElementById("cor-bl");
+        var corBR = document.getElementById("cor-br");
+        var calWLabel = document.getElementById("cal-w-label");
+        var calHLabel = document.getElementById("cal-h-label");
+
+        function updateCalipers(rotDeg) {
+          var b = reuleauxBounds(rotDeg);
+          var pad = 4;
+          var t = 3.5;
+
+          calTop.setAttribute("x1", (b.minX - pad).toFixed(2));
+          calTop.setAttribute("x2", (b.maxX + pad).toFixed(2));
+          calTop.setAttribute("y1", b.minY.toFixed(2));
+          calTop.setAttribute("y2", b.minY.toFixed(2));
+
+          calBot.setAttribute("x1", (b.minX - pad).toFixed(2));
+          calBot.setAttribute("x2", (b.maxX + pad).toFixed(2));
+          calBot.setAttribute("y1", b.maxY.toFixed(2));
+          calBot.setAttribute("y2", b.maxY.toFixed(2));
+
+          calLeft.setAttribute("x1", b.minX.toFixed(2));
+          calLeft.setAttribute("x2", b.minX.toFixed(2));
+          calLeft.setAttribute("y1", (b.minY - pad).toFixed(2));
+          calLeft.setAttribute("y2", (b.maxY + pad).toFixed(2));
+
+          calRight.setAttribute("x1", b.maxX.toFixed(2));
+          calRight.setAttribute("x2", b.maxX.toFixed(2));
+          calRight.setAttribute("y1", (b.minY - pad).toFixed(2));
+          calRight.setAttribute("y2", (b.maxY + pad).toFixed(2));
+
+          corTL.setAttribute("d", "M " + b.minX.toFixed(2) + " " + (b.minY + t).toFixed(2) + " V " + b.minY.toFixed(2) + " H " + (b.minX + t).toFixed(2));
+          corTR.setAttribute("d", "M " + (b.maxX - t).toFixed(2) + " " + b.minY.toFixed(2) + " H " + b.maxX.toFixed(2) + " V " + (b.minY + t).toFixed(2));
+          corBL.setAttribute("d", "M " + b.minX.toFixed(2) + " " + (b.maxY - t).toFixed(2) + " V " + b.maxY.toFixed(2) + " H " + (b.minX + t).toFixed(2));
+          corBR.setAttribute("d", "M " + (b.maxX - t).toFixed(2) + " " + b.maxY.toFixed(2) + " H " + b.maxX.toFixed(2) + " V " + (b.maxY - t).toFixed(2));
+
+          calWLabel.setAttribute("x", ((b.minX + b.maxX) / 2).toFixed(2));
+          calWLabel.setAttribute("y", (b.minY - 3.2).toFixed(2));
+
+          var hx = (b.minX - 3.6).toFixed(2);
+          var hy = ((b.minY + b.maxY) / 2).toFixed(2);
+          calHLabel.setAttribute("x", hx);
+          calHLabel.setAttribute("y", hy);
+          calHLabel.setAttribute("transform", "rotate(-90 " + hx + " " + hy + ")");
+        }
+
+        /* Flywheel Physics Loop */
+        var plate = document.getElementById("wheel-plate");
+        var wheelGroup = document.getElementById("wheel-group");
+        var angleEl = document.getElementById("angle-readout");
+        var rpmEl = document.getElementById("rpm-readout");
+        var hintEl = document.getElementById("spin-hint");
+
+        var idleSpeed = reducedMotion ? 0 : 0.1; // subtle ~6 deg/sec
+        var angle = 0;
+        var velocity = idleSpeed;
+        var dragging = false;
+        var dragMoved = false;
+        var interacted = false;
+        var lastPointerAngle = 0;
+        var lastDetent = 0;
+        var lastTime = performance.now();
+
+        function markInteracted() {
+          interacted = true;
+          ensureAudio();
+          if (hintEl && !hintEl.classList.contains("faded")) {
+            hintEl.classList.add("faded");
+          }
+        }
+
+        function getCenter() {
+          var r = plate.getBoundingClientRect();
+          return {
+            x: r.left + r.width * ((CX - -14) / 92),
+            y: r.top + r.height * ((CY - -12) / 92),
+          };
+        }
+
+        function pointerAngle(e) {
+          var c = getCenter();
+          return (Math.atan2(e.clientY - c.y, e.clientX - c.x) * 180) / Math.PI;
+        }
+
+        plate.addEventListener("pointerdown", function (e) {
+          dragging = true;
+          dragMoved = false;
+          plate.classList.add("dragging");
+          plate.setPointerCapture(e.pointerId);
+          lastPointerAngle = pointerAngle(e);
+          velocity = 0;
+          markInteracted();
+        });
+
+        plate.addEventListener("pointermove", function (e) {
+          if (!dragging) return;
+          var cur = pointerAngle(e);
+          var delta = cur - lastPointerAngle;
+          if (delta > 180) delta -= 360;
+          if (delta < -180) delta += 360;
+          if (Math.abs(delta) > 0.6) dragMoved = true;
+          angle += delta;
+          velocity = velocity * 0.45 + delta * 0.55;
+          lastPointerAngle = cur;
+        });
+
+        function endDrag(e) {
+          if (!dragging) return;
+          dragging = false;
+          plate.classList.remove("dragging");
+          try {
+            plate.releasePointerCapture(e.pointerId);
+          } catch (err) {}
+          if (!dragMoved) {
+            velocity += 10.5;
+          } else {
+            velocity = Math.max(-44, Math.min(44, velocity * 1.4));
+          }
+        }
+
+        plate.addEventListener("pointerup", endDrag);
+        plate.addEventListener("pointercancel", endDrag);
+
+        plate.addEventListener(
+          "wheel",
+          function (e) {
+            e.preventDefault();
+            markInteracted();
+            velocity = Math.max(-38, Math.min(38, velocity + e.deltaY * 0.05));
+          },
+          { passive: false }
+        );
+
+        window.addEventListener("keydown", function (e) {
+          if (e.metaKey || e.ctrlKey || e.altKey) return;
+          if (e.key === "t" || e.key === "T") {
+            toggleTheme();
+          } else if (e.key === "m" || e.key === "M") {
+            toggleSfx();
+          } else if (e.key === " " && document.activeElement !== themeBtn && document.activeElement !== sfxBtn) {
+            e.preventDefault();
+            markInteracted();
+            velocity += 11;
+          }
+        });
+
+        function tick(now) {
+          var dt = Math.min(32, now - lastTime) / 16.6667;
+          lastTime = now;
+
+          if (!dragging) {
+            angle += velocity * dt;
+            var friction = Math.pow(0.987, dt);
+            velocity = idleSpeed + (velocity - idleSpeed) * friction;
+            if (Math.abs(velocity - idleSpeed) < 0.004) {
+              velocity = idleSpeed;
+            }
+          }
+
+          // Ratchet tick every 30 degrees while actively spinning
+          var curDetent = Math.floor(angle / 30);
+          if (curDetent !== lastDetent) {
+            lastDetent = curDetent;
+            if (interacted && Math.abs(velocity) > 0.35) {
+              playRatchetTick(Math.abs(velocity));
+            }
+          }
+
+          wheelGroup.style.transform = "rotate(" + angle.toFixed(2) + "deg)";
+          updateCalipers(angle);
+
+          var norm = (((angle % 360) + 360) % 360).toFixed(1).padStart(5, "0");
+          angleEl.textContent = "θ " + norm + "°";
+
+          var rpm = Math.round((Math.abs(velocity) * 60 * 60) / 360);
+          rpmEl.textContent = String(rpm).padStart(3, "0") + " RPM";
+          if (rpm >= 10) {
+            rpmEl.classList.add("hot");
+            plate.classList.add("spinning");
+          } else {
+            rpmEl.classList.remove("hot");
+            plate.classList.remove("spinning");
+          }
+
+          requestAnimationFrame(tick);
+        }
+
+        updateCalipers(0);
+        requestAnimationFrame(tick);
       })();
     </script>
   </body>

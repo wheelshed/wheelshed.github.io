@@ -1,4 +1,4 @@
-# WheelShed Brand Kit
+# Wheel Shed Brand Kit
 
 **Mark:** Reuleaux Square-Bore Wheel (`1A` · 实心勒洛方孔轮)  
 **Tagline:** Reinventing wheels for fun.
@@ -15,24 +15,25 @@ A **Reuleaux triangle** — the classic three-compass-arc curve of constant widt
 | Square mechanical bore | `16 × 16` (`x = 24..40`, `y = 28..44`) — exact `1/3` of width |
 
 ```svg
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="WheelShed">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Wheel Shed">
   <path fill="currentColor" fill-rule="evenodd" d="M32 8A48 48 0 0 1 56 49.5A48 48 0 0 1 8 49.5A48 48 0 0 1 32 8ZM24 28H40V44H24Z"/>
 </svg>
 ```
 
 ## 2. Theme Color System
 
-Pure monochrome mark (`currentColor`) paired with one unifying signature accent across all WheelShed projects.
+Pure monochrome mark (`currentColor`) paired with one unifying signature accent across all Wheel Shed projects.
 
 | Role | Name | HEX | RGB | HSL | CMYK (approx.) |
 | --- | --- | --- | --- | --- | --- |
-| **Theme Accent** | Swiss Vermilion | `#D9381E` | `217, 56, 30` | `8°, 76%, 48%` | `0, 74, 86, 15` |
-| **Light Ink** | Drafting Ink | `#111111` | `17, 17, 17` | `0°, 0%, 7%` | `0, 0, 0, 93` |
-| **Light Paper** | Warm Vellum | `#F6F5F2` | `246, 245, 242` | `45°, 18%, 96%` | `0, 0, 2, 4` |
-| **Dark Ink** | Chalk White | `#F5F5F3` | `245, 245, 243` | `60°, 9%, 96%` | `0, 0, 1, 4` |
-| **Dark Ground** | Obsidian | `#0C0C0C` | `12, 12, 12` | `0°, 0%, 5%` | `0, 0, 0, 95` |
+| **Accent (Light)** | International Signal Orange | `#FF4D00` | `255, 77, 0` | `18°, 100%, 50%` | `0, 70, 100, 0` |
+| **Accent (Dark)** | Signal Orange Bright | `#FF5A14` | `255, 90, 20` | `18°, 100%, 54%` | `0, 65, 92, 0` |
+| **Light Ink** | Deep Graphite | `#22211F` | `34, 33, 31` | `40°, 5%, 13%` | `0, 3, 9, 87` |
+| **Light Paper** | Warm Vellum | `#F2F0E9` | `242, 240, 233` | `47°, 27%, 93%` | `0, 1, 4, 5` |
+| **Dark Ink** | Matte Chalk | `#E2E0D8` | `226, 224, 216` | `48°, 15%, 87%` | `0, 1, 4, 11` |
+| **Dark Ground** | Anodized Charcoal | `#141413` | `20, 20, 19` | `60°, 3%, 8%` | `0, 0, 5, 92` |
 
-- Contrast of `#D9381E`: `4.25:1` on `#F6F5F2`, `4.22:1` on `#0C0C0C`.
+- Industrial hardware accent inspired by Braun / precision drafting instruments.
 
 ## 3. Files in `brand/`
 
